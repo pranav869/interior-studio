@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #FAF8F5;
+  --bg-alt: #F2EDE4;
+  --bg-muted: #EBE4D8;
+  --surface: #FFFFFF;
+  --text-primary: #1E1C1A;
+  --text-secondary: #6B6560;
+  --text-muted: #A8A39B;
+  --border: #E5DDD0;
+  --gold: #B8965A;
+  --gold-light: #D4B07A;
+  --gold-dark: #8B6E3E;
+}
+
+.dark {
+  --bg: #1A1917;
+  --bg-alt: #1F1D1B;
+  --bg-muted: #252320;
+  --surface: #2A2825;
+  --text-primary: #F5F0E8;
+  --text-secondary: #A8A39B;
+  --text-muted: #6B6560;
+  --border: #35322E;
+  --gold: #C9A96E;
+  --gold-light: #DEC08E;
+  --gold-dark: #A07840;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-bg-muted: var(--bg-muted);
+  --color-surface: var(--surface);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-dm-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--gold);
+  color: #FAF8F5;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.cursor-active * {
+  cursor: none !important;
+}
